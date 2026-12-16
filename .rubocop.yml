@@ -1,4 +1,4 @@
-require:
+plugins:
   - rubocop-rails
   - rubocop-rspec
 
@@ -6,8 +6,29 @@ AllCops:
   NewCops: enable
   Exclude:
     - "db/schema.rb"
+    - "db/queue_schema.rb"
+    - "db/migrate/**/*"
     - "bin/**/*"
     - "vendor/**/*"
+    - "config/**/*"
 
 Style/Documentation:
+  Enabled: false
+
+Metrics/MethodLength:
+  Max: 25
+
+Metrics/AbcSize:
+  Max: 28
+
+Metrics/ParameterLists:
+  Max: 8
+
+RSpec/ExampleLength:
+  Max: 20
+
+RSpec/MultipleExpectations:
+  Max: 6
+
+RSpec/LetSetup:
   Enabled: false

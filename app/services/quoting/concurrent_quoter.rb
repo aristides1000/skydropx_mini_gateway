@@ -12,7 +12,8 @@ module Quoting
       return nil if origin_zip.blank? || destination_zip.blank?
 
       physical_weight = BigDecimal(weight_kg.to_s)
-      volumetric_weight = (BigDecimal(length_cm.to_s) * BigDecimal(width_cm.to_s) * BigDecimal(height_cm.to_s)) / VOLUMETRIC_DIVISOR
+      volume_cm3 = BigDecimal(length_cm.to_s) * BigDecimal(width_cm.to_s) * BigDecimal(height_cm.to_s)
+      volumetric_weight = volume_cm3 / VOLUMETRIC_DIVISOR
       billable_weight = [physical_weight, volumetric_weight].max.round(2)
 
       # FAN-OUT: dispara un hilo concurrente por paquetería (libera GVL en I/O de red)
